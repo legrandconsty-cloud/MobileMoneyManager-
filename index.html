@@ -134,6 +134,7 @@ function loadClosure(){
  loading=true; const c=getClosure();
  $("cashOpen").value=c.cashOpen??"";$("cashActual").value=c.cashActual??"";$("waveDeposits").value=c.waveDeposits??"";$("waveWithdrawals").value=c.waveWithdrawals??"";$("waveRecharge").value=c.waveRecharge??"";
  $("networkFields").innerHTML="";
+$("waveReturn").value=c.waveReturn??"";
  networks.forEach(net=>{
   const d=c.networks?.[net]||{open:"",close:""};
   const el=document.createElement("div");el.className="card network";
@@ -142,7 +143,7 @@ function loadClosure(){
   $("networkFields").appendChild(el);
  });
  loading=false;updateResults();
- ["cashOpen","cashActual","waveDeposits","waveWithdrawals","waveRecharge"].forEach(id=>$(id).oninput=()=>{const x=getClosure();x[id]=$(id).value;setClosure(x);updateResults();updateWave();updateSummary()});
+ ["cashOpen","cashActual","waveDeposits","waveWithdrawals","waveRecharge","waveReturn"].forEach(id=>$(id).oninput=()=>{const x=getClosure();x[id]=$(id).value;setClosure(x);updateResults();updateWave();updateSummary()});
 }
 function getCalculations(branch){
  const c=store.closures[key($("date").value,branch)]||{cashOpen:"",cashActual:"",waveDeposits:"",waveWithdrawals:"",waveRecharge:"",networks:{}};
