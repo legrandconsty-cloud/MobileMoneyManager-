@@ -60,6 +60,8 @@ footer{font-size:11px;color:var(--muted);text-align:center;padding:14px}
       </div>
       <label for="waveRecharge">Rechargement du compte Wave global par cette succursale (FCFA)</label>
       <input id="waveRecharge" type="number" inputmode="numeric" placeholder="0">
+      <label for="waveReturn">Retour d'espèces Wave (FCFA)</label>
+<input id="waveReturn" type="number" inputmode="numeric" placeholder="0">
       <p class="muted">Les dépôts clients augmentent les espèces de la succursale ; les retraits les diminuent. Un rechargement utilise les espèces de la succursale et augmente le solde électronique Wave global.</p>
     </div>
     <div class="card">
@@ -122,7 +124,7 @@ try{store=JSON.parse(localStorage.getItem("mmm_web_v1"))||store}catch(e){}
 Object.values(store.closures||{}).forEach(c=>{if(c.waveNet!==undefined&&c.waveDeposits===undefined){const old=Number(c.waveNet)||0;c.waveDeposits=String(Math.max(0,old));c.waveWithdrawals=String(Math.max(0,-old));c.waveRecharge=c.waveRecharge||"0";delete c.waveNet;}if(c.waveRecharge===undefined)c.waveRecharge="";});
 function persist(){localStorage.setItem("mmm_web_v1",JSON.stringify(store))}
 function getClosure(){const k=key($("date").value,$("branch").value);return store.closures[k]||{cashOpen:"",cashActual:"",waveDeposits:"",waveWithdrawals:"",waveRecharge:"",networks:Object.fromEntries(networks.map(n=>[n,{open:"",close:""}])),saved:false}}
-function waveNet(c){return num(c.waveDeposits)-num(c.waveWithdrawals)}
+function waveNet(c){return num(c.waveDeposits)-num(c.waveWithdrawals)+num(c.waveReturn)}
 function waveRecharge(c){return num(c.waveRecharge)}
 function waveReturn(c){return num(c.waveReturn)}
 function setClosure(c){store.closures[key($("date").value,$("branch").value)]=c;persist()}
