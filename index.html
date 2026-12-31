@@ -124,6 +124,7 @@ function persist(){localStorage.setItem("mmm_web_v1",JSON.stringify(store))}
 function getClosure(){const k=key($("date").value,$("branch").value);return store.closures[k]||{cashOpen:"",cashActual:"",waveDeposits:"",waveWithdrawals:"",waveRecharge:"",networks:Object.fromEntries(networks.map(n=>[n,{open:"",close:""}])),saved:false}}
 function waveNet(c){return num(c.waveDeposits)-num(c.waveWithdrawals)}
 function waveRecharge(c){return num(c.waveRecharge)}
+function waveReturn(c){return num(c.waveReturn)}
 function setClosure(c){store.closures[key($("date").value,$("branch").value)]=c;persist()}
 function getWave(){return store.wave[$("date").value]||{open:"",actual:"",saved:false}}
 function setWave(w){store.wave[$("date").value]=w;persist()}
